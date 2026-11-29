@@ -54,6 +54,7 @@ AllyHub Studio in your browser, on AllyHub's own site, tells a few of your click
 | `home_product_chosen` | On the console's Home, the action of one of the three ways to use AllyHub was pressed: which way. | `product` |
 | `item_opened_from_sidebar` | A piece or a file was opened from the sidebar by hand: its kind, and a plain file's extension, never which one. | `kind`, `extension` |
 | `file_downloaded` | A file was downloaded from Studio's Download: the piece's kind, the file's format, and whether the computer in the cloud was paused. | `kind`, `format`, `paused` |
+| `item_played` | A piece was played in Studio, from pressing play to a pause, its end or leaving it: its kind, the seconds that played, its length and whether it played to its end. Never which one. | `kind`, `seconds`, `length`, `ended` |
 | `share_opened` | Studio's Share panel was opened: the piece's kind. | `kind` |
 | `upgrade_clicked` | An upgrade or buy-credits button was pressed: which of a few places it was in. | `where` |
 | `plan_chosen` | A plan's button was pressed on the plan page: which plan, monthly or yearly, whether it changes a plan already paid for, and whether the page was in Settings or the paywall. | `plan`, `interval`, `change`, `where` |
