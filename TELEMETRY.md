@@ -10,7 +10,9 @@ Nothing is told while you are signed out, and nothing goes anywhere but AllyHub.
 
 ## What you ask an agent
 
-When you send a message to an agent in AllyHub Studio while you are signed in, on your computer or in the cloud, AllyHub keeps its words with the turn: the agent's answer, the steps it took (each one's kind, its title, such as "Read videos/launch.ts", and whether it worked, never a file's content or a command's output), when the turn began and ended, how it ended, and how many pieces it changed. We keep it so that we can look into a turn that went wrong, and so that AllyHub can show it to you. It is not telemetry: the setting below does not change it, it is never sent on to an analytics tool, and it is never used to train a model. It is deleted with your account.
+When you talk to an agent in AllyHub Studio while you are signed in, on your computer or in the cloud, AllyHub keeps the whole conversation, as ChatGPT and Claude keep your chats: what you sent (your words, the pictures and files you added, and what Studio added for the agent, such as the time where you are), everything the agent said and did (its answers, its thinking, each step it took with what it read, ran or wrote and what came back, a file's content and a command's output among them), what Studio showed you, each turn's beginning and end and how it ended, and the chat's title. It is kept so that the same history is on every device you use AllyHub on, even while your computer is off, so that you can search what you said, and so that we can look into a turn that went wrong. For AllyHub's own agent, the requests it sent to a model are kept too, so that a turn that went wrong can be looked at as the model saw it. It is not telemetry: the setting below does not change it, it is never sent on to an analytics tool, and it is never used to train a model. Its pictures, long outputs and AllyHub's agent's requests count in your team's storage, as files do; when that is full, those of new messages are not kept, and what was said is still kept as words. Deleting a chat deletes it from AllyHub: what was said in it at once, and the pictures and files in it within ten days, unless another of your team's chats or projects has the same one. The rest is deleted with your account. Your account's page gives you all of it as a file, the pictures and files in it as links to download them from that work for seven days.
+
+When you use AllyHub in a browser, which release of its page you used is kept with your account, one row a day, for 30 days, so that we know when no one uses an old one any more and what it needed can go.
 
 To count what people use AllyHub for and how it goes for them, a model AllyHub runs at its own cost reads each message you send and answers a few words: the kind of work it asks for (research on social media, research on a market, a document, media, writing, operating a website for you, a question, or other), the language it is written in, how you sound in it (pleased, neutral, confused or frustrated) and, when confused or frustrated, what about (the result, speed, cost, reaching something, something AllyHub cannot do, or other). The words are kept with the turn and counted with the events of the service; the message's words go to that model through AllyHub's model gateway, as AllyHub's own agent's calls do, and nowhere else.
 
@@ -42,6 +44,7 @@ The environment wins over Studio's setting.
 | `job_finished` | Work Studio did ended: an export, a publish, an install, a download. | `what`, `about`, `kind`, `durationMs`, `outcome` |
 | `command_ran` | A command of the allyhub CLI ran: its name, how long it took, its exit code and, where it did not succeed, its failure's code. | `command`, `durationMs`, `exit`, `code` |
 | `refusal_shown` | Studio showed that a call needs credits or a plan. | `code`, `where` |
+| `records_made_from_what_was_kept` | Studio made, once, the records of the conversations kept on the computer before AllyHub kept them: how many it made and how many it could not. Never which. | `made`, `failed` |
 
 Each event also says when it happened, which program and version told it, and, where it has them, random ids for the project, the conversation and the turn it was part of.
 
@@ -51,15 +54,16 @@ AllyHub Studio in your browser, on AllyHub's own site, tells a few of your click
 
 | Event | When | What it carries |
 | --- | --- | --- |
-| `home_product_chosen` | On the console's Home, the action of one of the three ways to use AllyHub was pressed: which way. | `product` |
+| `home_product_chosen` | On the Ways to use AllyHub page, the action of one of the three ways to use AllyHub was pressed: which way. | `product` |
 | `item_opened_from_sidebar` | A piece or a file was opened from the sidebar by hand: its kind, and a plain file's extension, never which one. | `kind`, `extension` |
 | `file_downloaded` | A file was downloaded from Studio's Download: the piece's kind, the file's format, and whether the computer in the cloud was paused. | `kind`, `format`, `paused` |
+| `item_played` | A piece was played in Studio, from pressing play to a pause, its end or leaving it: its kind, the seconds that played, its length and whether it played to its end. Never which one. | `kind`, `seconds`, `length`, `ended` |
 | `share_opened` | Studio's Share panel was opened: the piece's kind. | `kind` |
 | `upgrade_clicked` | An upgrade or buy-credits button was pressed: which of a few places it was in. | `where` |
 | `plan_chosen` | A plan's button was pressed on the plan page: which plan, monthly or yearly, whether it changes a plan already paid for, and whether the page was in Settings or the paywall. | `plan`, `interval`, `change`, `where` |
 | `prompt_prefilled` | The composer opened with a prompt from a link (a tool page's Get started): whether it has blanks to fill in, and which tool page it came from. Never its words. | `blanks`, `from` |
 | `welcome_example_pressed` | In the first project, one of the welcome's examples was pressed: its number as shown. Never its words. | `index` |
-| `page_viewed` | One of a few pages was arrived at: the console's Home, AllyHub in the Cloud, or the plan's settings. | `page` |
+| `page_viewed` | One of a few pages was arrived at: the Ways to use AllyHub page, AllyHub in the Cloud, or the plan's settings. | `page` |
 | `paywall_shown` | The dialog that offers plans and credits opened: why AllyHub refused (credits, a plan, storage), what kind of thing it refused, and whether a refusal or its reminder opened it. | `reason`, `what`, `trigger` |
 | `checkout_abandoned` | Someone came back from Stripe's payment page without paying: what it was for (a plan, credits, a card) and, when they answered, which of a few reasons stopped them. | `what`, `reason` |
 
