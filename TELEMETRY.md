@@ -45,6 +45,7 @@ The environment wins over Studio's setting.
 | `command_ran` | A command of the allyhub CLI ran: its name, how long it took, its exit code and, where it did not succeed, its failure's code. | `command`, `durationMs`, `exit`, `code` |
 | `refusal_shown` | Studio showed that a call needs credits or a plan. | `code`, `where` |
 | `records_made_from_what_was_kept` | Studio made, once, the records of the conversations kept on the computer before AllyHub kept them: how many it made and how many it could not. Never which. | `made`, `failed` |
+| `browser_link_ended` | Studio's connection to AllyHub's extension in the person's browser ended: how long it lasted, how many times it dropped and came back, its longest drop, and why it ended. | `kind`, `ended`, `lastedS`, `drops`, `cameBack`, `longestDropMs` |
 
 Each event also says when it happened, which program and version told it, and, where it has them, random ids for the project, the conversation and the turn it was part of.
 
