@@ -8,4 +8,4 @@ A post's photos can be the project's own items, an image's boards, and its video
 
 - `allyhub help facebook` lists the commands and prints where the SDK's `facebook.md` is. Read it before writing a post.
 - `allyhub frames` draws a post as Facebook's feed shows it, folded at "See more" and opened; `allyhub inspect` gives its counts and where it folds.
-- **To publish**, the person copies the message from the editor (Copy for Facebook) or downloads the post's text and media, and posts it.
+- **To publish**, the person copies the message from the editor (Post to Facebook) or downloads the post's text and media, and posts it.

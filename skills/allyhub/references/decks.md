@@ -8,6 +8,8 @@ A deck is PowerPoint's model, written with python-pptx's API: a module for its m
 
 Don't use the built-in layouts as they are: design the deck's own masters and layouts for its content, creatively. A deck should use charts and blocks wherever appropriate to create rich visualization. The SDK's `slides.md` and `blocks.md` list the blocks a slide draws; a figure none of them draws is a component you write (a slide's `component` shape).
 
+An animation with no `start` waits for a click, as PowerPoint's do; one that plays by itself as its slide comes on is `with-previous` or `after-previous`.
+
 ## See and measure
 
 - `allyhub check` finds errors, and text over text or past its box.

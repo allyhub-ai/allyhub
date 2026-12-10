@@ -45,6 +45,7 @@ The environment wins over Studio's setting.
 | `command_ran` | A command of the allyhub CLI ran: its name, how long it took, its exit code and, where it did not succeed, its failure's code. | `command`, `durationMs`, `exit`, `code` |
 | `refusal_shown` | Studio showed that a call needs credits or a plan. | `code`, `where` |
 | `records_made_from_what_was_kept` | Studio made, once, the records of the conversations kept on the computer before AllyHub kept them: how many it made and how many it could not. Never which. | `made`, `failed` |
+| `browser_link_ended` | Studio's connection to AllyHub's extension in the person's browser ended: how long it lasted, how many times it dropped and came back, its longest drop, and why it ended. | `kind`, `ended`, `lastedS`, `drops`, `cameBack`, `longestDropMs` |
 
 Each event also says when it happened, which program and version told it, and, where it has them, random ids for the project, the conversation and the turn it was part of.
 
@@ -57,15 +58,18 @@ AllyHub Studio in your browser, on AllyHub's own site, tells a few of your click
 | `home_product_chosen` | On the Ways to use AllyHub page, the action of one of the three ways to use AllyHub was pressed: which way. | `product` |
 | `item_opened_from_sidebar` | A piece or a file was opened from the sidebar by hand: its kind, and a plain file's extension, never which one. | `kind`, `extension` |
 | `file_downloaded` | A file was downloaded from Studio's Download: the piece's kind, the file's format, and whether the computer in the cloud was paused. | `kind`, `format`, `paused` |
+| `download_failed` | A press of Studio's Download gave no file: the piece's kind, how Studio meant to give it, and why it could not. | `kind`, `way`, `reason` |
 | `item_played` | A piece was played in Studio, from pressing play to a pause, its end or leaving it: its kind, the seconds that played, its length and whether it played to its end. Never which one. | `kind`, `seconds`, `length`, `ended` |
 | `share_opened` | Studio's Share panel was opened: the piece's kind. | `kind` |
 | `upgrade_clicked` | An upgrade or buy-credits button was pressed: which of a few places it was in. | `where` |
+| `desktop_download_clicked` | In AllyHub in the Cloud on a Mac, a download of AllyHub for Mac was pressed: the sidebar's card, or the row it becomes. | `where` |
 | `plan_chosen` | A plan's button was pressed on the plan page: which plan, monthly or yearly, whether it changes a plan already paid for, and whether the page was in Settings or the paywall. | `plan`, `interval`, `change`, `where` |
 | `prompt_prefilled` | The composer opened with a prompt from a link (a tool page's Get started): whether it has blanks to fill in, and which tool page it came from. Never its words. | `blanks`, `from` |
 | `welcome_example_pressed` | In the first project, one of the welcome's examples was pressed: its number as shown. Never its words. | `index` |
 | `page_viewed` | One of a few pages was arrived at: the Ways to use AllyHub page, AllyHub in the Cloud, or the plan's settings. | `page` |
 | `paywall_shown` | The dialog that offers plans and credits opened: why AllyHub refused (credits, a plan, storage), what kind of thing it refused, and whether a refusal or its reminder opened it. | `reason`, `what`, `trigger` |
 | `checkout_abandoned` | Someone came back from Stripe's payment page without paying: what it was for (a plan, credits, a card) and, when they answered, which of a few reasons stopped them. | `what`, `reason` |
+| `path_pressed` | A link to a file in an agent's answer, or a card of the conversation, was pressed: whether it opened, named nothing or could not wake the computer, whether the computer was woken for it, and the file's extension, never which file. | `from`, `came`, `woke`, `extension` |
 
 ## Error reports
 
