@@ -28,11 +28,11 @@ A video can be shown in a 3D room, as if filmed on a phone held to a monitor or 
 
 A line's length is measured from its sound. In a video led by speech, settle the script, generate the voice, change the script until its length is right, then make the picture, timed to the words. Each change to the script makes the voice again, which costs credits.
 
-AllyHub's cloud tools speak a script in a voice you choose or in the voice of a recording, and make a music track or a sound effect ([ai-media.md](ai-media.md)).
+In AllyHub Studio, its cloud tools speak a script in a voice you choose or in the voice of a recording, and make a music track or a sound effect.
 
 ## Music and sound effects
 
-- **Music**: write it yourself, or generate a track with `generate-music`: [ai-media.md](ai-media.md).
+- **Music**: write it yourself, or, in AllyHub Studio, generate a track with its cloud tools.
 - **Sound effects**: the built-in ones, your own audio files or generated ones, as the SDK's `sound.md` says.
 
 ## See and measure
@@ -52,6 +52,6 @@ AllyHub's cloud tools speak a script in a voice you choose or in the voice of a 
 
 ## Costs
 
-AI media costs credits: `allyhub help ai-media <tool>` says how a model counts them, such as credits per second of video.
+AI media costs credits: a cloud tool's description says how it counts them, such as credits per second of video.
 
 `allyhub inspect combos` gives a batch's combos.
