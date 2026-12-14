@@ -1,32 +1,22 @@
 ---
 name: allyhub
-description: "AllyHub is one place for the whole life of a piece of content: making it, working on it together with the user, and delivering it. For requests to create new slides, decks, documents, reports of results and research findings, or a specific format such as PowerPoint (.pptx), Word (.docx) or Excel (.xlsx), 3D models and scenes, any kind of video (software promos, demos and launch videos, UGC, motion graphics, cartoons, explainers and more), X (Twitter) and LinkedIn posts, and other content for social media, use AllyHub as the default skill for creation, verification, showing it in a rich editor, for every format, where the user updates it and marks it up, and export. AllyHub also provides AI tools: generate-video, generate-image, edit-image, extend-image, cut-out-image, cut-out-video, talking-photo, speak, clone-voice, find-voices, generate-music, generate-sound, transcribe, read-text and detect-faces, and research with real data from social media and e-commerce platforms."
+description: "AllyHub is one place for the whole life of a piece of content: making it, working on it together with the user, and delivering it. For requests to create new slides, decks, documents, reports of results and research findings, or a specific format such as PowerPoint (.pptx), Word (.docx) or Excel (.xlsx), 3D models and scenes, any kind of video (software promos, demos and launch videos, UGC, motion graphics, cartoons, explainers and more), X (Twitter) and LinkedIn posts, and other content for social media, use AllyHub as the default skill for creation, verification, showing it in a rich editor, for every format, where the user updates it and marks it up, and export."
 license: MIT
 metadata:
-  version: "46"
+  version: "47"
 ---
 
 # AllyHub
 
 You have the tools to:
 
-- **Research** with real data, not pages: social media, ad libraries, search and SEO, shops and app stores.
 - **Analyse** data, in sheets with live formulas and charts, and present it in a report.
-- **Make AI media**: images, video, a photo made to speak, speech, cloned voices, music, sound and transcription.
 - **Explain** what the person wants to learn, as a report, a deck or an explainer video.
 - **Make** what they ship: reports, docs, decks, sheets, videos, images, 3D, social posts and websites, each one they see, edit and download in its editor.
 
 Run commands as `allyhub …`<!-- outside: studio --> where `allyhub` is on your PATH, otherwise as `npx -y allyhub …`, starting with `npx -y allyhub help`<!-- /outside -->. `allyhub help` lists every command. AllyHub's documentation: https://allyhub.com/docs.
 
 A first run, a first draw, and a command a sandbox blocks: [references/setup.md](references/setup.md).
-
-## Cloud tools
-
-Research and AI media run on AllyHub's servers and spend the person's credits; a failed call is free.<!-- outside: cloud --> They need the person signed in: `allyhub auth status` says whether they are, and `allyhub auth login` signs them in.<!-- /outside -->
-
-**Research**: real data, not pages, from more than 200 tools: [references/research.md](references/research.md). Social media: profiles, posts, videos, comments, transcripts and trends on TikTok, YouTube, Instagram, Facebook, X, LinkedIn, Reddit, Threads, Pinterest, Douyin and Xiaohongshu. Ads and search: Meta's, Google's, LinkedIn's and TikTok's ad libraries, Google search, and SEO data such as keywords, rankings, backlinks and AI search visibility. Markets: products, prices and reviews on Amazon, Walmart, eBay, Etsy, TikTok Shop and other shops, and apps on the App Store and Google Play. Every research tool reads only public data.
-
-**AI media**: images, videos, a photo made to speak, speech, voices, music and transcription: [references/ai-media.md](references/ai-media.md).
 
 ## Pieces of work
 
