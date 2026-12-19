@@ -24,11 +24,15 @@ A still, a photo or a generated plate, is placed at a focal point (`pictures.md`
 
 A video can be shown in a 3D room, as if filmed on a phone held to a monitor or laptop with the product's interface on it. Ready-made sceneries: [3d.md](3d.md).
 
-## Voice first
+## Voice
 
-A line's length is measured from its sound. In a video led by speech, settle the script, generate the voice, change the script until its length is right, then make the picture, timed to the words. Each change to the script makes the voice again, which costs credits.
+A line's length is measured from its sound; with no voice yet, from its text, estimated. A changed line is a new voice file, made again, which spends credits.
 
-In AllyHub Studio, its cloud tools speak a script in a voice you choose or in the voice of a recording, and make a music track or a sound effect.
+In AllyHub Studio, its cloud tools speak a script in a voice you choose or in the voice of a recording, and make a music track or a sound effect. A say's voice is its voice tool's (`speak` unless the say names another), made with `call` into the file `allyhub inspect timeline` names for it; the film plays it once it is there (the SDK's speech docs).
+
+## What the cloud tools measure
+
+A say's voice and its word times, a recording's words, the text on a reference's screen, and a video's face track and person matte are made by AllyHub's cloud tools, which an agent in AllyHub Studio calls (`find`, then `call`). The CLI reaches no cloud: `allyhub words`, `allyhub reference` and a render name each call they lack, its tool, its input and the file its result goes to, as `call` takes them, and read what the calls made.
 
 ## Music and sound effects
 
@@ -52,6 +56,6 @@ In AllyHub Studio, its cloud tools speak a script in a voice you choose or in th
 
 ## Costs
 
-AI media costs credits: a cloud tool's description says how it counts them, such as credits per second of video.
+A cloud tool's description ends with what a call costs, in credits, such as credits a second of video; a generated picture, video or talking photo costs the most. Every call spends the day's credits first, then the month's, then purchased credits.
 
 `allyhub inspect combos` gives a batch's combos.

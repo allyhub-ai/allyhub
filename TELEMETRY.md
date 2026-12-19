@@ -1,6 +1,6 @@
 # What AllyHub tells AllyHub
 
-AllyHub's programs on your computer (the `allyhub` CLI and AllyHub Studio) tell AllyHub how they are used and when they fail, so that we find what breaks and what is worth building. This page is all of it.
+AllyHub's programs on your computer (AllyHub Studio, and the `allyhub` CLI inside it) tell AllyHub how they are used and when they fail, so that we find what breaks and what is worth building. The CLI outside Studio tells nothing. This page is all of it.
 
 ## What is never told
 
@@ -43,6 +43,9 @@ The environment wins over Studio's setting.
 | `turn_finished` | An agent finished answering a message: how long it took, how it ended, how many files it changed of each kind of work and how many pieces of each kind it made. | `agent`, `durationMs`, `ended`, `changed`, `made` |
 | `job_finished` | Work Studio did ended: an export, a publish, an install, a download. | `what`, `about`, `kind`, `durationMs`, `outcome` |
 | `command_ran` | A command of the allyhub CLI ran: its name, how long it took, its exit code and, where it did not succeed, its failure's code. | `command`, `durationMs`, `exit`, `code` |
+| `agent_chosen` | On AllyHub Desktop, an agent was chosen: which (Claude Code, Codex, AllyHub's), and whether on the first open's choice, in the message box's agent menu, or on the same cards opened from the trial offer's link. | `agent`, `where` |
+| `agent_ready` | The agent chosen on AllyHub Desktop works, and the window went on with it: which agent, and where it was chosen. | `agent`, `where` |
+| `agent_sign_in_ended` | A sign-in to Claude Code or Codex from AllyHub Studio ended: which agent, and whether it signed in, failed or was left. Never the account. | `agent`, `outcome` |
 | `refusal_shown` | Studio showed that a call needs credits or a plan. | `code`, `where` |
 | `records_made_from_what_was_kept` | Studio made, once, the records of the conversations kept on the computer before AllyHub kept them: how many it made and how many it could not. Never which. | `made`, `failed` |
 | `browser_link_ended` | Studio's connection to AllyHub's extension in the person's browser ended: how long it lasted, how many times it dropped and came back, its longest drop, and why it ended. | `kind`, `ended`, `lastedS`, `drops`, `cameBack`, `longestDropMs` |
@@ -63,6 +66,7 @@ AllyHub Studio in your browser, on AllyHub's own site, tells a few of your click
 | `share_opened` | Studio's Share panel was opened: the piece's kind. | `kind` |
 | `upgrade_clicked` | An upgrade or buy-credits button was pressed: which of a few places it was in. | `where` |
 | `desktop_download_clicked` | In AllyHub in the Cloud on a Mac, a download of AllyHub for Mac was pressed: the sidebar's card, or the row it becomes. | `where` |
+| `own_agents_link_clicked` | Under the trial offer, its link to AllyHub Desktop, free with one's own Claude Code or Codex, was pressed: on the web or in the phone app. | `window` |
 | `plan_chosen` | A plan's button was pressed on the plan page: which plan, monthly or yearly, whether it changes a plan already paid for, and whether the page was in Settings or the paywall. | `plan`, `interval`, `change`, `where` |
 | `prompt_prefilled` | The composer opened with a prompt from a link (a tool page's Get started): whether it has blanks to fill in, and which tool page it came from. Never its words. | `blanks`, `from` |
 | `welcome_example_pressed` | In the first project, one of the welcome's examples was pressed: its number as shown. Never its words. | `index` |
