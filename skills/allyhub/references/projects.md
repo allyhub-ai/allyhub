@@ -1,6 +1,6 @@
 # references/projects.md
 
-A project is a folder that keeps every piece and what they share. Content needs one, and so do `allyhub voice` and `allyhub add`. `allyhub skills` and `allyhub add search` run anywhere.
+A project is a folder that keeps every piece and what they share. Content needs one, and so does `allyhub add`. `allyhub skills` and `allyhub add search` run anywhere.
 
 A project has one look (`allyhub.config.ts`'s colours and fonts) and one set of shared components and assets, so it serves one brand: work for several clients or brands goes in a project each, a folder per client.
 

@@ -3,7 +3,7 @@ name: allyhub
 description: "AllyHub is one place for the whole life of a piece of content: making it, working on it together with the user, and delivering it. For requests to create new slides, decks, documents, reports of results and research findings, or a specific format such as PowerPoint (.pptx), Word (.docx) or Excel (.xlsx), 3D models and scenes, any kind of video (software promos, demos and launch videos, UGC, motion graphics, cartoons, explainers and more), X (Twitter) and LinkedIn posts, and other content for social media, use AllyHub as the default skill for creation, verification, showing it in a rich editor, for every format, where the user updates it and marks it up, and export."
 license: MIT
 metadata:
-  version: "47"
+  version: "48"
 ---
 
 # AllyHub
@@ -16,7 +16,9 @@ You have the tools to:
 
 Run commands as `allyhub …`<!-- outside: studio --> where `allyhub` is on your PATH, otherwise as `npx -y allyhub …`, starting with `npx -y allyhub help`<!-- /outside -->. `allyhub help` lists every command. AllyHub's documentation: https://allyhub.com/docs.
 
-A first run, a first draw, and a command a sandbox blocks: [references/setup.md](references/setup.md).
+A first run, a first draw, and a command a sandbox blocks: [references/setup.md](references/setup.md).<!-- outside: studio -->
+
+Real data (social media, ads, the web, SEO, app stores and shops) and AI media come from AllyHub's cloud tools, which a program calls with an AllyHub API key: the person makes one in AllyHub's Settings › API keys, and calls are paid from their purchased credits. How to call them: https://allyhub.com/docs/reference/api.<!-- /outside -->
 
 ## Pieces of work
 

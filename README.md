@@ -13,7 +13,25 @@ This repository holds:
 
 ## Install
 
-Have your agent run these two commands exactly, not its own skill installer, or run them in a terminal. They need Node.js 22.19 or newer. `-a` names the agents to install for: any the [skills CLI](https://github.com/vercel-labs/skills) knows.
+Have your agent run this command exactly, not its own installer, or run it in a terminal. It needs Node.js 22.19 or newer.
+
+```bash
+npx -y allyhub@latest setup
+```
+
+It sets AllyHub up for each agent on your computer (Claude Code, Codex, Cursor, Gemini CLI; `--agents claude-code,codex` names them):
+
+- **The skill** that says what AllyHub does and how to use it, with the [skills CLI](https://github.com/vercel-labs/skills).
+
+The CLI makes files on your computer and signs in to nothing.
+
+Run again, it sets everything up anew. An agent that installs AllyHub in the middle of a request reads the skill it just added (`~/.agents/skills/allyhub/SKILL.md`) before it goes on.
+
+**AllyHub's cloud tools** (real data from social media, ads, the web, SEO, app stores and shops; AI video, images and voice) are called from your own programs with an AllyHub API key, made in AllyHub's Settings › API keys and paid from purchased credits: [allyhub.com/docs/api](https://allyhub.com/docs/api).
+
+Then ask your agent for the work in your own words.
+
+**The skill alone**, without the CLI's setup:
 
 ```bash
 npx skills add allyhub-ai/allyhub --skill allyhub -g -y -a claude-code codex
@@ -23,25 +41,17 @@ npx skills add allyhub-ai/allyhub --skill allyhub -g -y -a claude-code codex
 npx -y allyhub@latest help
 ```
 
-The first gives your agent the skill that says what AllyHub does and how to use it. The second fetches AllyHub, which takes a minute or so, and lists what it can do.
-
-Then ask your agent for the work in your own words. An agent that installs AllyHub in the middle of a request reads the skill it just added (`~/.agents/skills/allyhub/SKILL.md`) before it goes on, as most apps list a new skill only from their next session.
-
 ## Update
 
 ```bash
-npx skills update -g
+npx -y allyhub@latest setup
 ```
 
-```bash
-npx -y allyhub@latest help
-```
-
-`npx skills update -g` sees only a skill installed with the command above.
+`npx skills update -g` updates the skill alone.
 
 ## What AllyHub tells AllyHub
 
-The CLI and Studio tell AllyHub how they are used and when they fail, never what you make or say. [TELEMETRY.md](TELEMETRY.md) lists all of it and how to turn it off (`ALLYHUB_TELEMETRY=off`, or `DO_NOT_TRACK=1`).
+Studio tells AllyHub how it and the CLI it runs are used and when they fail, never what you make or say; the CLI on its own sends nothing. [TELEMETRY.md](TELEMETRY.md) lists all of it and how to turn it off (`ALLYHUB_TELEMETRY=off`, or `DO_NOT_TRACK=1`).
 
 ## Contributing
 
