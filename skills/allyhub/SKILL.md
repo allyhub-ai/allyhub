@@ -18,7 +18,7 @@ Run commands as `allyhub …`<!-- outside: studio --> where `allyhub` is on your
 
 A first run, a first draw, and a command a sandbox blocks: [references/setup.md](references/setup.md).<!-- outside: studio -->
 
-Real data (social media, ads, the web, SEO, app stores and shops) and AI media come from AllyHub's cloud tools, which a program calls with an AllyHub API key: the person makes one in AllyHub's Settings › API keys, and calls are paid from their purchased credits. How to call them: https://allyhub.com/docs/reference/api.<!-- /outside -->
+Real data (social media, ads, the web, SEO, app stores and shops) and AI media (images, video, voice, music) come from AllyHub's cloud tools, through AllyHub's MCP server `allyhub`, which `npx -y allyhub@latest setup` adds to your config: `find` the tools for a task, `call` one by its exact name with an input its schema takes (a file in it as an https link), `poll` a call that answered a job, and `balance` for the credits left. The first use opens the person's browser to AllyHub's sign-in, where they sign in, or sign up, and approve. A call refused for credits answers a link: give it to the person, who starts the trial or tops up there. Where the `allyhub` tools are not among yours, run `npx -y allyhub@latest setup` and do what it says (a new session; in Codex, `codex mcp login allyhub`).<!-- /outside -->
 
 ## Pieces of work
 

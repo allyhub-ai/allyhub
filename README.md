@@ -13,7 +13,13 @@ This repository holds:
 
 ## Install
 
-Have your agent run this command exactly, not its own installer, or run it in a terminal. It needs Node.js 22.19 or newer.
+Tell your agent:
+
+```text
+Install allyhub.com/for-agents
+```
+
+It reads that page and runs this command itself, which you can also run in a terminal. It needs Node.js 22.19 or newer.
 
 ```bash
 npx -y allyhub@latest setup
@@ -22,12 +28,13 @@ npx -y allyhub@latest setup
 It sets AllyHub up for each agent on your computer (Claude Code, Codex, Cursor, Gemini CLI; `--agents claude-code,codex` names them):
 
 - **The skill** that says what AllyHub does and how to use it, with the [skills CLI](https://github.com/vercel-labs/skills).
+- **AllyHub's cloud tools** (real data from social media, ads, the web, SEO, app stores and shops; AI video, images and voice): AllyHub's MCP server `allyhub`, `https://app.allyhub.com/api/mcp`, added to each agent's config. A new session of the agent loads it.
 
-The CLI makes files on your computer and signs in to nothing.
+The CLI signs in to nothing. The first time your agent uses the cloud tools, it opens your browser to AllyHub's sign-in: sign in, or sign up, and approve. With no credits, the agent gives you a link where you start the trial or top up.
 
 Run again, it sets everything up anew. An agent that installs AllyHub in the middle of a request reads the skill it just added (`~/.agents/skills/allyhub/SKILL.md`) before it goes on.
 
-**AllyHub's cloud tools** (real data from social media, ads, the web, SEO, app stores and shops; AI video, images and voice) are called from your own programs with an AllyHub API key, made in AllyHub's Settings › API keys and paid from purchased credits: [allyhub.com/docs/api](https://allyhub.com/docs/api).
+**An agent setup does not know** adds the MCP server itself, by its address: `https://app.allyhub.com/api/mcp` (Streamable HTTP; the agent signs you in with OAuth).
 
 Then ask your agent for the work in your own words.
 
