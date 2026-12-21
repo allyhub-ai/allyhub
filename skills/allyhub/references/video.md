@@ -4,12 +4,12 @@ A video is a module listed in `allyhub.yaml`. Its script, which it names, holds 
 
 ## Where to look
 
-| To                             | Commands                  | SDK docs                                                       |
-| ------------------------------ | ------------------------- | -------------------------------------------------------------- |
-| Make a video or a batch of ads | `allyhub help video`      | `video.md`, `layers.md`, `speech.md`, `sound.md`, `batches.md` |
-| Cut recorded footage           | `allyhub help footage`    | `footage.md`, `speech.md`                                      |
-| Study reference videos         | `allyhub help references` |                                                                |
-| Show a photo or a plate        |                           | `pictures.md`                                                  |
+| To                             | Commands                  | SDK docs                                          |
+| ------------------------------ | ------------------------- | ------------------------------------------------- |
+| Make a video or a batch of ads | `allyhub help video`      | `video.md`, `layers.md`, `sound.md`, `batches.md` |
+| Cut recorded footage           | `allyhub help footage`    | `footage.md`, `video.md`                          |
+| Study reference videos         | `allyhub help references` |                                                   |
+| Show a photo or a plate        |                           | `pictures.md`                                     |
 
 Those help pages print where the SDK's docs are. Read the ones the video needs before writing it.
 
@@ -26,17 +26,15 @@ A video can be shown in a 3D room, as if filmed on a phone held to a monitor or 
 
 ## Voice
 
-A line's length is measured from its sound; with no voice yet, from its text, estimated. A changed line is a new voice file, made again, which spends credits.
-
-In AllyHub Studio, its cloud tools speak a script in a voice you choose or in the voice of a recording, and make a music track or a sound effect. A say's voice is its voice tool's (`speak` unless the say names another), made with `call` into the file `allyhub inspect timeline` names for it; the film plays it once it is there (the SDK's speech docs).
+A voice is a file. `call` the `speak` tool (or `clone-voice`, a recording's voice): in AllyHub Studio with `file` in the project; outside it, through the `allyhub` MCP server, saving the file it links into the project. The video plays it with `take(file)`, its words timing the part.
 
 ## What the cloud tools measure
 
-A say's voice and its word times, a recording's words, the text on a reference's screen, and a video's face track and person matte are made by AllyHub's cloud tools, which an agent in AllyHub Studio calls (`find`, then `call`). The CLI reaches no cloud: `allyhub words`, `allyhub reference` and a render name each call they lack, its tool, its input and the file its result goes to, as `call` takes them, and read what the calls made.
+A recording's words, the text on a reference's screen, and a video's face track and person matte are made by AllyHub's cloud tools, which an agent calls (`find`, then `call`): in AllyHub Studio as its own tools, outside it through the `allyhub` MCP server, where a file is given as an https link. The CLI reaches no cloud: `allyhub words`, `allyhub reference` and a render name each call they lack, its tool, its input and the file its result goes to, as `call` takes them, and read what the calls made.
 
 ## Music and sound effects
 
-- **Music**: write it yourself, or, in AllyHub Studio, generate a track with its cloud tools.
+- **Music**: write it yourself, or generate a track with AllyHub's cloud tools.
 - **Sound effects**: the built-in ones, your own audio files or generated ones, as the SDK's `sound.md` says.
 
 ## See and measure

@@ -49,6 +49,10 @@ The environment wins over Studio's setting.
 | `refusal_shown` | Studio showed that a call needs credits or a plan. | `code`, `where` |
 | `records_made_from_what_was_kept` | Studio made, once, the records of the conversations kept on the computer before AllyHub kept them: how many it made and how many it could not. Never which. | `made`, `failed` |
 | `browser_link_ended` | Studio's connection to AllyHub's extension in the person's browser ended: how long it lasted, how many times it dropped and came back, its longest drop, and why it ended. | `kind`, `ended`, `lastedS`, `drops`, `cameBack`, `longestDropMs` |
+| `file_downloaded` | A file was downloaded from Studio's Download: the piece's kind, the file's format, whether the computer in the cloud was paused, whether a large file was handed to the browser to stream, and on a phone or a computer, on the web or the desktop app. | `kind`, `format`, `paused`, `streamed`, `device`, `app`, `build` |
+| `download_failed` | A press of Studio's Download gave no file: the piece's kind, how Studio meant to give it, why it could not and its failure's code. | `kind`, `way`, `reason`, `failure`, `device`, `app`, `build` |
+| `export_done` | A format asked for in Studio's Download was made: the piece's kind, the format, and on a phone or a computer, on the web or the desktop app. | `kind`, `format`, `way`, `device`, `app`, `build` |
+| `download_left` | A press of Studio's Download was left before its file came: the piece's kind, and whether the computer was being resumed, a format made or a file read. | `kind`, `way`, `doing`, `device`, `app`, `build` |
 
 Each event also says when it happened, which program and version told it, and, where it has them, random ids for the project, the conversation and the turn it was part of.
 
@@ -60,8 +64,10 @@ AllyHub Studio in your browser, on AllyHub's own site, tells a few of your click
 | --- | --- | --- |
 | `home_product_chosen` | On the Ways to use AllyHub page, the action of one of the three ways to use AllyHub was pressed: which way. | `product` |
 | `item_opened_from_sidebar` | A piece or a file was opened from the sidebar by hand: its kind, and a plain file's extension, never which one. | `kind`, `extension` |
-| `file_downloaded` | A file was downloaded from Studio's Download: the piece's kind, the file's format, and whether the computer in the cloud was paused. | `kind`, `format`, `paused` |
-| `download_failed` | A press of Studio's Download gave no file: the piece's kind, how Studio meant to give it, and why it could not. | `kind`, `way`, `reason` |
+| `file_downloaded` | A file was downloaded from Studio's Download: the piece's kind, the file's format, whether the computer in the cloud was paused, whether a large file was handed to the browser to stream, and on a phone or a computer, on the web or the desktop app. | `kind`, `format`, `paused`, `streamed`, `device`, `app`, `build` |
+| `download_failed` | A press of Studio's Download gave no file: the piece's kind, how Studio meant to give it, why it could not and its failure's code. | `kind`, `way`, `reason`, `failure`, `device`, `app`, `build` |
+| `export_done` | A format asked for in Studio's Download was made: the piece's kind, the format, and on a phone or a computer, on the web or the desktop app. | `kind`, `format`, `way`, `device`, `app`, `build` |
+| `download_left` | A press of Studio's Download was left before its file came: the piece's kind, and whether the computer was being resumed, a format made or a file read. | `kind`, `way`, `doing`, `device`, `app`, `build` |
 | `item_played` | A piece was played in Studio, from pressing play to a pause, its end or leaving it: its kind, the seconds that played, its length and whether it played to its end. Never which one. | `kind`, `seconds`, `length`, `ended` |
 | `share_opened` | Studio's Share panel was opened: the piece's kind. | `kind` |
 | `upgrade_clicked` | An upgrade or buy-credits button was pressed: which of a few places it was in. | `where` |
@@ -85,4 +91,12 @@ A report goes to AllyHub, which passes it to the tool it reads errors with. A co
 
 ## What this setting does not cover
 
-What AllyHub's service does for you is its own record, kept whatever this setting says, as any service's is: your account, the cloud tools and models you call and what they cost, your payments, and the times a call was refused for credits or a plan. Your account's page gives you all of it as a file. Closing your account removes it, but for the records of payments, which the law has us keep.
+What AllyHub's service does for you is its own record, kept whatever this setting says, as any service's is: your account, the cloud tools and models you call and what they cost (through AllyHub's MCP server from your own agent too), your payments, and the times a call was refused for credits or a plan. Your account's page gives you all of it as a file. Closing your account removes it, but for the records of payments, which the law has us keep.
+
+Among those records are a few events of the service itself, kept as the programs' events are, with words and ids alone:
+
+| Event | When | What it carries |
+| --- | --- | --- |
+| `mcp_connected` | An agent first called AllyHub's MCP server for you: whether it was signed in as you (OAuth) or with a key, and for a sign-in, which agent's client (the name it gives itself, its id, or its address's host). Once an agent and person. Never the token or the key. | `credential`, `client`, `client_id`, `client_host` |
+| `oauth_client_registered` | An agent's client made itself known to AllyHub's sign-in, before anyone signed in to it: whether it registered or its address was read, the name it gives itself, its id or its address's host, and where it sends you back to (a host, your own computer, or an app). No one's. | `how`, `client`, `client_id`, `client_host`, `callbacks` |
+| `invite_code_redeemed` | A partner's invite code was used, for credits or a trial: the partner's team and which perk. Never the code. | `partner_org_id`, `perk` |
