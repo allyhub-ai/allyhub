@@ -41,7 +41,7 @@ The environment wins over Studio's setting.
 | `session_started` | A conversation with an agent began. | `agent` |
 | `turn_started` | A message was sent to an agent: which agent, never what the message says. | `agent` |
 | `turn_finished` | An agent finished answering a message: how long it took, how it ended, how many files it changed of each kind of work and how many pieces of each kind it made. | `agent`, `durationMs`, `ended`, `changed`, `made` |
-| `job_finished` | Work Studio did ended: an export, a publish, an install, a download. | `what`, `about`, `kind`, `durationMs`, `outcome` |
+| `job_finished` | The download of an agent (Claude Code, Codex) to the computer ended: which agent, how long it took, whether it is there, failed or was cancelled, and why it failed (offline, no space, or other). | `what`, `about`, `kind`, `agent`, `durationMs`, `outcome`, `reason` |
 | `command_ran` | A command of the allyhub CLI ran: its name, how long it took, its exit code and, where it did not succeed, its failure's code. | `command`, `durationMs`, `exit`, `code` |
 | `agent_chosen` | On AllyHub Desktop, an agent was chosen: which (Claude Code, Codex, AllyHub's), and whether on the first open's choice, in the message box's agent menu, or on the same cards opened from the trial offer's link. | `agent`, `where` |
 | `agent_ready` | The agent chosen on AllyHub Desktop works, and the window went on with it: which agent, and where it was chosen. | `agent`, `where` |
@@ -53,6 +53,9 @@ The environment wins over Studio's setting.
 | `download_failed` | A press of Studio's Download gave no file: the piece's kind, how Studio meant to give it, why it could not and its failure's code. | `kind`, `way`, `reason`, `failure`, `device`, `app`, `build` |
 | `export_done` | A format asked for in Studio's Download was made: the piece's kind, the format, and on a phone or a computer, on the web or the desktop app. | `kind`, `format`, `way`, `device`, `app`, `build` |
 | `download_left` | A press of Studio's Download was left before its file came: the piece's kind, and whether the computer was being resumed, a format made or a file read. | `kind`, `way`, `doing`, `device`, `app`, `build` |
+| `paywall_shown` | The dialog that offers plans and credits opened: why AllyHub refused (credits, a plan, storage), what kind of thing it refused, and whether a refusal or its reminder opened it. | `reason`, `what`, `trigger`, `found_after` |
+| `offer_shown` | The dialog that offers AllyHub (a plan, its free trial, a top-up) was shown: what opened it, where the person was, the tool page they came from, what it offered first, and whether they were back from Stripe's payment page without paying. | `from`, `place`, `tool`, `offers`, `unpaid` |
+| `offer_pressed` | Something in the dialog that offers AllyHub was pressed: its first button, all plans, the top-up, the invite code, AllyHub Desktop, or its close. | `from`, `place`, `tool`, `offers`, `press` |
 
 Each event also says when it happened, which program and version told it, and, where it has them, random ids for the project, the conversation and the turn it was part of.
 
@@ -76,8 +79,10 @@ AllyHub Studio in your browser, on AllyHub's own site, tells a few of your click
 | `plan_chosen` | A plan's button was pressed on the plan page: which plan, monthly or yearly, whether it changes a plan already paid for, and whether the page was in Settings or the paywall. | `plan`, `interval`, `change`, `where` |
 | `prompt_prefilled` | The composer opened with a prompt from a link (a tool page's Get started): whether it has blanks to fill in, and which tool page it came from. Never its words. | `blanks`, `from` |
 | `welcome_example_pressed` | In the first project, one of the welcome's examples was pressed: its number as shown. Never its words. | `index` |
-| `page_viewed` | One of a few pages was arrived at: the Ways to use AllyHub page, AllyHub in the Cloud, or the plan's settings. | `page` |
-| `paywall_shown` | The dialog that offers plans and credits opened: why AllyHub refused (credits, a plan, storage), what kind of thing it refused, and whether a refusal or its reminder opened it. | `reason`, `what`, `trigger` |
+| `page_viewed` | One of a few pages was arrived at: the Ways to use AllyHub page, AllyHub in the Cloud, or the plan's settings, in a computer's browser or on a phone. | `page`, `place` |
+| `paywall_shown` | The dialog that offers plans and credits opened: why AllyHub refused (credits, a plan, storage), what kind of thing it refused, and whether a refusal or its reminder opened it. | `reason`, `what`, `trigger`, `found_after` |
+| `offer_shown` | The dialog that offers AllyHub (a plan, its free trial, a top-up) was shown: what opened it, where the person was, the tool page they came from, what it offered first, and whether they were back from Stripe's payment page without paying. | `from`, `place`, `tool`, `offers`, `unpaid` |
+| `offer_pressed` | Something in the dialog that offers AllyHub was pressed: its first button, all plans, the top-up, the invite code, AllyHub Desktop, or its close. | `from`, `place`, `tool`, `offers`, `press` |
 | `checkout_abandoned` | Someone came back from Stripe's payment page without paying: what it was for (a plan, credits, a card) and, when they answered, which of a few reasons stopped them. | `what`, `reason` |
 | `path_pressed` | A link to a file in an agent's answer, or a card of the conversation, was pressed: whether it opened, named nothing or could not wake the computer, whether the computer was woken for it, and the file's extension, never which file. | `from`, `came`, `woke`, `extension` |
 
