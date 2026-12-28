@@ -28,9 +28,9 @@ npx -y allyhub@latest setup
 It sets AllyHub up for each agent on your computer (Claude Code, Codex, Cursor, Gemini CLI; `--agents claude-code,codex` names them):
 
 - **The skill** that says what AllyHub does and how to use it, with the [skills CLI](https://github.com/vercel-labs/skills).
-- **AllyHub's cloud tools** (real data from social media, ads, the web, SEO, app stores and shops; AI video, images and voice): AllyHub's MCP server `allyhub`, `https://app.allyhub.com/api/mcp`, added to each agent's config. A new session of the agent loads it.
+- **AllyHub's services** (real data from social media, ads, the web, SEO, app stores and shops; AI video, images and voice): AllyHub's MCP server `allyhub`, `https://app.allyhub.com/api/mcp`, added to each agent's config. A new session of the agent loads it.
 
-The CLI signs in to nothing. You sign in to AllyHub once, or sign up, in your browser, and approve. Codex opens it as it sets AllyHub up. In Claude Code, start a new session: in a terminal, Claude gives you the link; in Claude's desktop app, press Connect beside Allyhub, under Connectors in the panel on the right. Other agents open it the first time they use a cloud tool. With no credits, the agent gives you a link where you start the trial or top up.
+The CLI signs in to nothing. You sign in to AllyHub once, or sign up, in your browser, and approve. Codex opens it as it sets AllyHub up. In Claude Code, start a new session: in a terminal, Claude gives you the link; in Claude's desktop app, press Connect beside Allyhub, under Connectors in the panel on the right. Other agents open it the first time they use a service. With no credits, the agent gives you a link where you start the trial or top up.
 
 Run again, it sets everything up anew. An agent that installs AllyHub in the middle of a request reads the skill it just added (`~/.agents/skills/allyhub/SKILL.md`) before it goes on.
 
