@@ -26,15 +26,15 @@ A video can be shown in a 3D room, as if filmed on a phone held to a monitor or 
 
 ## Voice
 
-A voice is a file. `call` the `speak` tool (or `clone-voice`, a recording's voice): in AllyHub Studio with `file` in the project; outside it, through the `allyhub` MCP server, saving the file it links into the project. The video plays it with `take(file)`, its words timing the part.
+A voice is a file. `call` the service `speak` (or `clone-voice`, a recording's voice): in the AllyHub app with `file` in the project; outside it, through the `allyhub` MCP server, saving the file it links into the project. The video plays it with `take(file)`, its words timing the part.
 
-## What the cloud tools measure
+## What AllyHub's services measure
 
-A recording's words, the text on a reference's screen, and a video's face track and person matte are made by AllyHub's cloud tools, which an agent calls (`find`, then `call`): in AllyHub Studio as its own tools, outside it through the `allyhub` MCP server, where a file is given as an https link. The CLI reaches no cloud: `allyhub words`, `allyhub reference` and a render name each call they lack, its tool, its input and the file its result goes to, as `call` takes them, and read what the calls made.
+A recording's words, the text on a reference's screen, and a video's face track and person matte are made by AllyHub's services, which an agent calls (`find`, then `call`): in the AllyHub app with its own tools, outside it through the `allyhub` MCP server, where a file is given as an https link. The CLI reaches no cloud: `allyhub words`, `allyhub reference` and a render name each call they lack, its service, its input and the file its result goes to, as `call` takes them, and read what the calls made.
 
 ## Music and sound effects
 
-- **Music**: write it yourself, or generate a track with AllyHub's cloud tools.
+- **Music**: write it yourself, or generate a track with AllyHub's services.
 - **Sound effects**: the built-in ones, your own audio files or generated ones, as the SDK's `sound.md` says.
 
 ## See and measure
@@ -54,6 +54,6 @@ A recording's words, the text on a reference's screen, and a video's face track 
 
 ## Costs
 
-A cloud tool's description ends with what a call costs, in credits, such as credits a second of video; a generated picture, video or talking photo costs the most. Every call spends the day's credits first, then the month's, then purchased credits.
+A service's description ends with what a call costs, in credits, such as credits a second of video; a generated picture, video or talking photo costs the most. Every call spends the day's credits first, then the month's, then purchased credits.
 
 `allyhub inspect combos` gives a batch's combos.
